@@ -1,5 +1,7 @@
 # p256-verdict-matrix
 
+> 🎯 **[Battlefield record](https://correctover-api.pages.dev/battlefield)** — independent, reproducible verification results against upstream projects. Every claim carries its evidence anchor; replay everything, trust nothing.
+
 Independent, replayable implementation-level verdict data for NIST P-256 (secp256r1) cryptographic libraries.
 
 **Context**: In December 2026, Anthropic and OpenAI disclosed that unreleased AI models found weaknesses in the underlying mathematics of some cryptography protecting the internet ([joint statement](https://www.anthropic.com/news/joint-statement-cryptography), 2026-12-05; NSA PQC acceleration advisory, 2026-12-02). No algorithm was officially named; "ECC P-256" is media/ecosystem inference. This repo does **not** claim to reproduce that finding. Instead, it does what independent verifiers can do while official details are withheld: run a **math-weakness-class defense census** against mainstream P-256 implementations and publish the verdict matrix.
