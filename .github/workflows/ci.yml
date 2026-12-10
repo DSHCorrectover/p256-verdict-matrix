@@ -1,0 +1,16 @@
+name: verdict-replay
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    env:
+      PIP_BREAK_SYSTEM_PACKAGES: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - run: set -euo pipefail; python3 -m pip install --quiet 'cryptography>=41'
+      - name: replay verdict matrix + artifact assertion
+        run: set -euo pipefail; python3 strike.py | tee /tmp/replay.out; test "$(grep -c 'rejected' /tmp/replay.out)" -ge 1; test -s /tmp/replay.out
+      - name: openssl presence check
+        run: set -euo pipefail; openssl version
